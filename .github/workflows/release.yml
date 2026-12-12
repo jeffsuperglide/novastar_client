@@ -75,14 +75,6 @@ jobs:
       # - name: Test installed sdist with pytest
       #   run: uv run pytest tests/
 
-      - name: Build docs with pdoc
-        run: uv run pdoc --output-directory ./docs/ novastar_client novastar_client.cli
-
-      - name: actions/upload-pages-artifact
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: docs/
-
       - name: Compute SHA256
         id: sha
         shell: bash
@@ -107,20 +99,6 @@ jobs:
       wheel_file: ${{ steps.files.outputs.wheel_file }}
       sdist_sha256: ${{ steps.sha.outputs.sdist_sha256 }}
       wheel_sha256: ${{ steps.sha.outputs.wheel_sha256 }}
-
-  deploy-docs:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: actions/deploy-pages
-        id: deployment
-        uses: actions/deploy-pages@v5
 
   publish-pypi:
     needs:
