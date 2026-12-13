@@ -34,7 +34,7 @@ jobs:
         run: uv run --group dev pdoc --output-directory ./docs/ novastar_client novastar_client.cli
 
       - name: actions/upload-pages-artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs/
 
